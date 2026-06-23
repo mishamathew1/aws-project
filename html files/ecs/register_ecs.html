@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Melodia - Register (ECS)</title>
+
+    <style>
+        /* Sets the page background and centres the form */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Main register box */
+        .box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            width: 360px;
+            box-sizing: border-box;
+        }
+
+        /* Page heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            color: #1f2937;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* Short text below the heading */
+        .tagline {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 26px;
+            color: #6b7280;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Styles the input fields */
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f9fafb;
+        }
+
+        /* Highlights the field being typed in */
+        input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        /* Register button style */
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* Small hover effect for the button */
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* Error message style */
+        .error {
+            color: #dc2626;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* Success message style */
+        .success {
+            color: #16a34a;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* Login link section */
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        /* Link styling */
+        a {
+            color: #7c3aed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Shows this is the ECS version */
+        .version {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Register form card -->
+    <div class="box">
+        <h2>🎧 Join Melodia</h2>
+        <p class="tagline">Create your music universe</p>
+
+        <!-- User account details -->
+        <input type="email" id="email" placeholder="Email" />
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+
+        <!-- Runs register function -->
+        <button onclick="register()">Register</button>
+
+        <!-- Messages shown after validation or backend response -->
+        <p class="error" id="error-msg"></p>
+        <p class="success" id="success-msg"></p>
+
+        <!-- Link back to login page -->
+        <div class="login-link">
+            Already have an account? <a href="login_ecs.html">Login</a>
+        </div>
+
+        <p class="version">ECS Version</p>
+    </div>
+
+<script>
+    // ECS backend address
+    var BACKEND = 'http://3.236.52.238';
+
+    // Handles the register button click
+    function register() {
+        // Get the values entered by the user
+        var email = document.getElementById('email').value;
+        var username = document.getElementById('username').value;
+        var password = document.getElementById('password').value;
+
+        // Clear old messages before checking again
+        document.getElementById('error-msg').innerText = '';
+        document.getElementById('success-msg').innerText = '';
+
+        // Make sure all fields are filled
+        if (!email || !username || !password) {
+            document.getElementById('error-msg').innerText = 'Please fill in all fields';
+            return;
+        }
+
+        // Send new user details to the ECS backend
+        fetch(BACKEND + '/register', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                email: email,
+                username: username,
+                password: password
+            })
+        })
+
+        // Convert backend response to JSON
+        .then(function(response) { 
+            return response.json(); 
+        })
+
+        .then(function(data) {
+            if (data.success) {
+                // Go to login page after successful registration
+                window.location.href = 'login_ecs.html';
+            } else {
+                // Show backend error message
+                document.getElementById('error-msg').innerText = data.message;
+            }
+        })
+
+        // Show connection error if ECS backend is not reachable
+        .catch(function() {
+            document.getElementById('error-msg').innerText = 'Connection error. Is ECS running?';
+        });
+    }
+</script>
+
+</body>
+</html>

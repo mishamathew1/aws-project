@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Page title for the Lambda dashboard -->
+    <title>Melodia - Main</title>
+
+    <style>
+        /* Main page background and spacing */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+            margin: 0;
+            padding: 24px;
+            color: #111827;
+        }
+
+        /* Keeps the dashboard centred */
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Top banner with app name and logout */
+        .topbar {
+            background: linear-gradient(135deg, #111827, #4c1d95, #7c3aed);
+            color: white;
+            padding: 24px 30px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 18px 35px rgba(76, 29, 149, 0.28);
+        }
+
+        /* Groups the icon and welcome text */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Music icon box */
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        /* Melodia heading */
+        .topbar h2 {
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.1;
+        }
+
+        /* Welcome message under the app name */
+        .welcome-text {
+            margin: 6px 0 0 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Logout button */
+        .logout-btn {
+            background: white;
+            color: #6d28d9;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        .logout-btn:hover {
+            background: #f3e8ff;
+        }
+
+        /* Places subscriptions and search side by side */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 0.9fr 1.4fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* White cards for each section */
+        .section {
+            background: rgba(255,255,255,0.96);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 12px 30px rgba(88, 28, 135, 0.10);
+            border: 1px solid #ede9fe;
+        }
+
+        /* Section headings */
+        .section h3 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            color: #111827;
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: 22px;
+        }
+
+        /* Small helper text */
+        .section-subtitle {
+            margin-top: -10px;
+            margin-bottom: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Search input layout */
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* Search fields */
+        .search-grid input {
+            padding: 14px;
+            border: 1px solid #d8b4fe;
+            border-radius: 14px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #faf5ff;
+        }
+
+        /* Shows active input field */
+        .search-grid input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+            background: white;
+        }
+
+        /* Search button */
+        .query-btn {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 14px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 18px rgba(124, 58, 237, 0.22);
+        }
+
+        .query-btn:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        /* Song result card */
+        .song-card {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ede9fe;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 12px;
+            background: #faf5ff;
+            transition: 0.2s ease;
+        }
+
+        .song-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.15);
+            background: white;
+        }
+
+        /* Artist image */
+        .song-card img {
+            width: 66px;
+            height: 66px;
+            border-radius: 14px;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+
+        /* Song details */
+        .song-info {
+            flex: 1;
+        }
+
+        .song-info strong {
+            font-size: 15px;
+            color: #111827;
+        }
+
+        .song-info p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* Subscribe button */
+        .subscribe-btn {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .subscribe-btn:hover {
+            opacity: 0.92;
+        }
+
+        /* Remove button */
+        .remove-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background-color: #dc2626;
+        }
+
+        /* Empty result message */
+        .no-result {
+            color: #7c3aed;
+            font-style: italic;
+            margin-top: 10px;
+            background: #faf5ff;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px dashed #c084fc;
+        }
+
+        /* Search error message */
+        .error-msg {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Makes the page work on smaller screens */
+        @media (max-width: 850px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main page wrapper -->
+    <div class="page">
+
+        <!-- Top area with brand, welcome text and logout -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon">🎧</div>
+                <div>
+                    <h2>Melodia</h2>
+                    <p class="welcome-text">Your Music Universe · Welcome back, <span id="username">User</span></p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Main dashboard area -->
+        <div class="dashboard">
+
+            <!-- Shows songs saved by the user -->
+            <div class="section">
+                <h3>📋 Your Subscriptions</h3>
+                <p class="section-subtitle">Songs you have saved will appear here.</p>
+                <div id="subscriptions">
+                    <p class="no-result">You have no subscriptions yet.</p>
+                </div>
+            </div>
+
+            <!-- Search area for finding songs -->
+            <div class="section">
+                <h3>🔍 Search Music</h3>
+                <p class="section-subtitle">Find songs by title, year, artist or album.</p>
+
+                <!-- Search fields -->
+                <div class="search-grid">
+                    <input type="text" id="search-title" placeholder="Title" />
+                    <input type="text" id="search-year" placeholder="Year" />
+                    <input type="text" id="search-artist" placeholder="Artist" />
+                    <input type="text" id="search-album" placeholder="Album" />
+                </div>
+
+                <!-- Runs the search function -->
+                <button class="query-btn" onclick="searchSongs()">Search Songs</button>
+                <p class="error-msg" id="search-error"></p>
+                <div id="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Lambda API URLs
+    var LAMBDA = {
+        search:      '',
+        subscribe:   '',
+        getSubs:     '',
+        remove:      ''
+
+           };
+
+    // Get user details saved during login
+    var userEmail = localStorage.getItem('email');
+    var userName = localStorage.getItem('user_name');
+    document.getElementById('username').innerText = userName;
+
+    // Load saved songs when page opens
+    loadSubscriptions();
+
+    // Logs out the user
+    function logout() {
+        localStorage.removeItem('email');
+        localStorage.removeItem('user_name');
+        window.location.href = 'login_lambda.html';
+    }
+
+    // Loads saved songs from Lambda
+    function loadSubscriptions() {
+        fetch(LAMBDA.getSubs + '?email=' + userEmail)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var body = typeof data.body === 'string' ? JSON.parse(data.body) : data;
+            var subsDiv = document.getElementById('subscriptions');
+            if (!body.songs || body.songs.length === 0) {
+                subsDiv.innerHTML = '<p class="no-result">You have no subscriptions yet.</p>';
+            } else {
+                subsDiv.innerHTML = '';
+                body.songs.forEach(function(song) { subsDiv.appendChild(createSongCard(song, true)); });
+            }
+        });
+    }
+
+    // Searches songs using the entered filters
+    function searchSongs() {
+        var title  = document.getElementById('search-title').value;
+        var year   = document.getElementById('search-year').value;
+        var artist = document.getElementById('search-artist').value;
+        var album  = document.getElementById('search-album').value;
+
+        if (!title && !year && !artist && !album) {
+            document.getElementById('search-error').innerText = 'Please fill in at least one field.';
+            return;
+        }
+        document.getElementById('search-error').innerText = '';
+
+        var url = LAMBDA.search + '?';
+        if (title)  url += 'title='  + encodeURIComponent(title)  + '&';
+        if (year)   url += 'year='   + encodeURIComponent(year)   + '&';
+        if (artist) url += 'artist=' + encodeURIComponent(artist) + '&';
+        if (album)  url += 'album='  + encodeURIComponent(album)  + '&';
+
+        fetch(url)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var body = typeof data.body === 'string' ? JSON.parse(data.body) : data;
+            var resultsDiv = document.getElementById('search-results');
+            if (!body.success) {
+                resultsDiv.innerHTML = '<p class="no-result">' + body.message + '</p>';
+            } else {
+                resultsDiv.innerHTML = '';
+                body.songs.forEach(function(song) { resultsDiv.appendChild(createSongCard(song, false)); });
+            }
+        });
+    }
+
+    // Creates a song card for search results or subscriptions
+    function createSongCard(song, isSubscribed) {
+        var card = document.createElement('div');
+        card.className = 'song-card';
+        var btn = isSubscribed
+            ? '<button class="remove-btn" onclick="removeSong(\'' + song.song_id + '\', this)">Remove</button>'
+            : '<button class="subscribe-btn" onclick="subscribeSong(this)" data-song=\'' + JSON.stringify(song).replace(/'/g, "&#39;") + '\'>Subscribe</button>';
+        card.innerHTML =
+            '<img src="' + song.image_url + '" alt="' + song.artist + '" onerror="this.src=\'https://via.placeholder.com/60\'" />' +
+            '<div class="song-info"><strong>' + song.title + '</strong>' +
+            '<p>Artist: ' + song.artist + '</p>' +
+            '<p>Album: ' + song.album + ' | Year: ' + song.year + '</p></div>' + btn;
+        return card;
+    }
+
+    // Saves the selected song
+    function subscribeSong(button) {
+        var song = JSON.parse(button.getAttribute('data-song'));
+        fetch(LAMBDA.subscribe, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                email: userEmail, song_id: song.song_id, artist: song.artist,
+                title: song.title, year: song.year, album: song.album, image_url: song.image_url
+            })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var body = typeof data.body === 'string' ? JSON.parse(data.body) : data;
+            if (body.success) {
+                button.innerText = 'Subscribed ✓';
+                button.disabled = true;
+                button.style.backgroundColor = '#999';
+                loadSubscriptions();
+            }
+        });
+    }
+
+    // Removes a saved song
+    function removeSong(songId, button) {
+        fetch(LAMBDA.remove, {
+            method: 'DELETE',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ email: userEmail, song_id: songId })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var body = typeof data.body === 'string' ? JSON.parse(data.body) : data;
+            if (body.success) {
+                button.closest('.song-card').remove();
+                document.getElementById('search-results').innerHTML = '';
+                var subsDiv = document.getElementById('subscriptions');
+                if (subsDiv.children.length === 0) {
+                    subsDiv.innerHTML = '<p class="no-result">You have no subscriptions yet.</p>';
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>

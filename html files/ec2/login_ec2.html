@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Browser tab title for the EC2 login page -->
+    <meta charset="UTF-8">
+    <title>Melodia - Login</title>
+
+    <style>
+        /* Modern music-app background */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Main login card */
+        .box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            width: 360px;
+            box-sizing: border-box;
+        }
+
+        /* Melodia login heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            color: #1f2937;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* Short text under the heading */
+        .tagline {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 26px;
+            color: #6b7280;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Login form fields */
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f9fafb;
+        }
+
+        /* Highlights the selected field */
+        input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        /* Login button */
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* Small button hover effect */
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* Error message area */
+        .error {
+            color: #dc2626;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* Register link below the form */
+        .register-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        /* Melodia-themed link colour */
+        a {
+            color: #7c3aed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Shows this page is for EC2 testing */
+        .version {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main login card -->
+    <div class="box">
+
+        <!-- App name and tagline -->
+        <h2>🎧 Melodia</h2>
+        <p class="tagline">Your Music Universe</p>
+
+        <!-- User enters login details here -->
+        <input type="email" id="email" placeholder="Email" />
+        <input type="password" id="password" placeholder="Password" />
+
+        <!-- Runs the login function -->
+        <button onclick="login()">Login</button>
+
+        <!-- Error messages appear here -->
+        <p class="error" id="error-msg"></p>
+
+        <!-- Link to register page -->
+        <div class="register-link">
+            Don't have an account? <a href="register_ec2.html">Register</a>
+        </div>
+
+        <!-- EC2 version label -->
+        <p class="version">EC2 Version</p>
+    </div>
+
+    <script>
+        // Handles user login
+        function login() {
+    // Get the email and password entered by the user
+    let email = document.getElementById('email').value;
+    let password = document.getElementById('password').value;
+
+    // Stop if any field is empty
+    if (email === '' || password === '') {
+        document.getElementById('error-msg').innerText = 'Please fill in all fields';
+        return;
+    }
+
+    // Send login details to the Flask backend
+    fetch('http://32.198.23.209/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email, password: password})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Save user details after successful login
+            localStorage.setItem('email', email);
+            localStorage.setItem('user_name', data.user_name);
+
+            // Move user to the main EC2 page
+            window.location.href = 'main_ec2.html';
+        } else {
+            // Show backend error message
+            document.getElementById('error-msg').innerText = data.message;
+        }
+    })
+    .catch(error => {
+        // Show connection error if Flask is not reachable
+        document.getElementById('error-msg').innerText = 'Connection error. Is Flask running?';
+    });
+}
+    </script>
+
+</body>
+</html>

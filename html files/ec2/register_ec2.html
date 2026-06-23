@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Melodia - Register</title>
+    <style>
+        /* Sets the main background and centres the register box */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        /* Main register form container */
+        .box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            width: 360px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            color: #1f2937;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 26px;
+            color: #6b7280;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f9fafb;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+         /* Register button styling */
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        /* Small effect when the button is hovered */
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        /* Error message shown for invalid input or failed register */
+        .error {
+            color: #dc2626;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+        /* Success message styling */
+        .success {
+            color: #16a34a;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+        /* Text and link for users who already have an account */
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        /* Login link styling */
+        a {
+            color: #7c3aed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+         /* Shows which backend version this page uses */
+        .version {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Register form box -->
+    <div class="box">
+        <h2>🎧 Join Melodia</h2>
+        <p class="tagline">Create your music universe</p>
+         <!-- User registration fields -->
+        <input type="email" id="email" placeholder="Email" />
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+
+        <!-- Register button calls the register function -->
+        <button onclick="register()">Register</button>
+
+        <!-- Messages shown after validation or backend response -->
+        <p class="error" id="error-msg"></p>
+        <p class="success" id="success-msg"></p>
+
+        <!-- Link back to login page -->
+        <div class="login-link">
+            Already have an account? <a href="login_ec2.html">Login</a>
+        </div>
+
+        <p class="version">EC2 Version</p>
+    </div>
+
+<script>
+// Runs when the user clicks the Register button
+function register() {
+
+    var email = document.getElementById('email').value;
+    var username = document.getElementById('username').value;
+    var password = document.getElementById('password').value;
+
+    document.getElementById('error-msg').innerText = '';
+    document.getElementById('success-msg').innerText = '';
+
+    if (email === '' || username === '' || password === '') {
+        document.getElementById('error-msg').innerText = 'Please fill in all fields';
+        return;
+    }
+    // Send the new user details to the Flask backend
+    fetch('http://32.198.23.209/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            email: email,
+            username: username,
+            password: password
+        })
+    })
+     // Convert backend response into JSON
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        if (data.success) {
+            window.location.href = 'login_ec2.html';
+        } else {
+            document.getElementById('error-msg').innerText = data.message;
+        }
+    })
+    // Show connection error if backend cannot be reached
+    .catch(function(error) {
+        document.getElementById('error-msg').innerText = 'Connection error. Is Flask running?';
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Melodia - Login</title>
+
+    <style>
+        /* Sets the page background and centres the login box */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Main login form box */
+        .box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            width: 360px;
+            box-sizing: border-box;
+        }
+
+        /* App heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            color: #1f2937;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* Short text below the heading */
+        .tagline {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 26px;
+            color: #6b7280;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Styles the login input fields */
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f9fafb;
+        }
+
+        /* Highlights the selected input field */
+        input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        /* Login button styling */
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* Small hover effect for the button */
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* Error message shown under the button */
+        .error {
+            color: #dc2626;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        /* Register link section */
+        .register-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        /* Register link styling */
+        a {
+            color: #7c3aed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main login card -->
+    <div class="box">
+        <h2>🎧 Melodia</h2>
+        <p class="tagline">Your Music Universe</p>
+
+        <!-- User login details -->
+        <input type="email" id="email" placeholder="Email" />
+        <input type="password" id="password" placeholder="Password" />
+
+        <!-- Runs the login function -->
+        <button onclick="login()">Login</button>
+
+        <!-- Login error message appears here -->
+        <p class="error" id="error-msg"></p>
+
+        <!-- Link to register page -->
+        <div class="register-link">
+            Don't have an account? <a href="register_lambda.html">Register</a>
+        </div>
+    </div>
+
+<script>
+    // Handles the login button click
+    function login() {
+        // Get the email and password entered by the user
+        var email = document.getElementById('email').value;
+        var password = document.getElementById('password').value;
+
+        // Make sure both fields are filled
+        if (!email || !password) {
+            document.getElementById('error-msg').innerText = 'Please fill in all fields';
+            return;
+        }
+
+        // Send login details to the API Gateway Lambda endpoint
+        fetch('', { 
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        })
+
+        // Convert the response to JSON
+        .then(function(response) { 
+            return response.json(); 
+        })
+
+        .then(function(data) {
+            // Read the Lambda response body
+            var body = typeof data.body === 'string' ? JSON.parse(data.body) : data;
+
+            // Save user details and open the main page if login works
+            if (body.success) {
+                localStorage.setItem('email', email);
+                localStorage.setItem('user_name', body.user_name);
+                window.location.href = 'main_lambda.html';
+            } else {
+                // Show error message if login fails
+                document.getElementById('error-msg').innerText = body.message;
+            }
+        })
+
+        // Show connection error if the request fails
+        .catch(function() {
+            document.getElementById('error-msg').innerText = 'Connection error.';
+        });
+    }
+</script>
+
+</body>
+</html>

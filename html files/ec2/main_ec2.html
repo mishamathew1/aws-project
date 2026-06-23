@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Melodia - Main</title>
+    <style>
+        /* Sets the main page style and background */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+            margin: 0;
+            padding: 24px;
+            color: #111827;
+        }
+
+         /* Keeps all page content centred */
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Header area with app name and logout button */
+        .topbar {
+            background: linear-gradient(135deg, #111827, #4c1d95, #7c3aed);
+            color: white;
+            padding: 24px 30px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 18px 35px rgba(76, 29, 149, 0.28);
+        }
+         
+  
+        /* Groups the logo and app title together */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Small icon box beside the app name */
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.1;
+        }
+
+        /* Welcome message under the app name */
+        .welcome-text {
+            margin: 6px 0 0 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+
+        /* Logout button styling */
+        .logout-btn {
+            background: white;
+            color: #6d28d9;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        .logout-btn:hover {
+            background: #f3e8ff;
+        }
+
+        /* Splits the page into subscriptions and search sections */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 0.9fr 1.4fr;
+            gap: 24px;
+            align-items: start;
+        }
+        /* White card used for each main section */
+        .section {
+            background: rgba(255,255,255,0.96);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 12px 30px rgba(88, 28, 135, 0.10);
+            border: 1px solid #ede9fe;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            color: #111827;
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: 22px;
+        }
+        /* Small text shown under each section heading */
+        .section-subtitle {
+            margin-top: -10px;
+            margin-bottom: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Arranges the search fields in two columns */
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* Styles the search input boxes */
+        .search-grid input {
+            padding: 14px;
+            border: 1px solid #d8b4fe;
+            border-radius: 14px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #faf5ff;
+        }
+
+         /* Highlights the input when the user clicks it */
+        .search-grid input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+            background: white;
+        }
+
+        /* Search button styling */
+        .query-btn {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 14px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 18px rgba(124, 58, 237, 0.22);
+        }
+
+        .query-btn:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        /* Card used to display each song */
+        .song-card {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ede9fe;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 12px;
+            background: #faf5ff;
+            transition: 0.2s ease;
+        }
+
+        .song-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.15);
+            background: white;
+        }
+        /* Album or artist image inside the song card */
+        .song-card img {
+            width: 66px;
+            height: 66px;
+            border-radius: 14px;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+
+        /* Song details beside the image */
+        .song-info {
+            flex: 1;
+        }
+
+        .song-info strong {
+            font-size: 15px;
+            color: #111827;
+        }
+
+        .song-info p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        /* Button used to save a song */   
+        .subscribe-btn {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .subscribe-btn:hover {
+            opacity: 0.92;
+        }
+        
+        /* Button used to remove a saved song */
+        .remove-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background-color: #dc2626;
+        }
+        /* Message shown when there are no songs */
+        .no-result {
+            color: #7c3aed;
+            font-style: italic;
+            margin-top: 10px;
+            background: #faf5ff;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px dashed #c084fc;
+        }
+
+        /* Error message shown under search */
+        .error-msg {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Shows which app version this page belongs to */
+        .version-pill {
+            display: inline-block;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.16);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        /* Makes the page fit better on smaller screens */
+        @media (max-width: 850px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main page -->
+    <div class="page">
+
+        <!-- Top section with app branding and logout --> 
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon">🎧</div>
+                <div>
+                    <h2>Melodia</h2>
+                    <p class="welcome-text">Your Music Universe · Welcome back, <span id="username">User</span></p>
+                    <span class="version-pill">EC2 Version</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Main dashboard area -->
+        <div class="dashboard">
+ 
+             <!-- User subscription section -->
+            <div class="section">
+                <h3>📋 Your Subscriptions</h3>
+                <p class="section-subtitle">Songs you have saved will appear here.</p>
+                <div id="subscriptions">
+                    <p class="no-result">You have no subscriptions yet. Search for songs below!</p>
+                </div>
+            </div>
+
+            <!-- Song search section -->
+            <div class="section">
+                <h3>🔍 Search Music</h3>
+                <p class="section-subtitle">Find songs by title, year, artist or album.</p>
+
+                <div class="search-grid">
+                    <input type="text" id="search-title"  placeholder="Title" />
+                    <input type="text" id="search-year"   placeholder="Year" />
+                    <input type="text" id="search-artist" placeholder="Artist" />
+                    <input type="text" id="search-album"  placeholder="Album" />
+                </div>
+
+                <button class="query-btn" onclick="searchSongs()">Search Songs</button>
+                <p class="error-msg" id="search-error"></p>
+                <div id="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Backend API URL for the EC2 version
+    var BACKEND = 'http://32.198.23.209';
+
+    // Get logged-in user details from local storage
+    var userEmail = localStorage.getItem('email');
+    var userName = localStorage.getItem('user_name');
+
+    // Show the user's name in the welcome message
+    document.getElementById('username').innerText = userName;
+
+    // Load saved songs when the page first opens
+    loadSubscriptions();
+
+    // Logs the user out and returns to the login page
+    function logout() {
+        localStorage.removeItem('email');
+        localStorage.removeItem('user_name');
+        window.location.href = 'login_ec2.html';
+    }
+
+    // Gets the user's saved songs from the backend
+    function loadSubscriptions() {
+        fetch(BACKEND + '/subscriptions?email=' + userEmail)
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var subsDiv = document.getElementById('subscriptions');
+            // Show a message if the user has no saved songs
+            if (data.songs.length === 0) {
+                subsDiv.innerHTML = '<p class="no-result">You have no subscriptions yet. Search for songs below!</p>';
+            } else {
+                subsDiv.innerHTML = '';
+                // Create a card for each saved song
+                data.songs.forEach(function(song) {
+                    subsDiv.appendChild(createSongCard(song, true));
+                });
+            }
+        });
+    }
+
+     // Searches for songs using the details entered by the user
+    function searchSongs() {
+        var title  = document.getElementById('search-title').value;
+        var year   = document.getElementById('search-year').value;
+        var artist = document.getElementById('search-artist').value;
+        var album  = document.getElementById('search-album').value;
+
+        // Stop the search if all fields are empty
+        if (!title && !year && !artist && !album) {
+            document.getElementById('search-error').innerText = 'Please fill in at least one field.';
+            return;
+        }
+
+        document.getElementById('search-error').innerText = '';
+        // Build the search URL based on the filled fields
+        var url = BACKEND + '/search?';
+        if (title)  url += 'title='  + encodeURIComponent(title)  + '&';
+        if (year)   url += 'year='   + encodeURIComponent(year)   + '&';
+        if (artist) url += 'artist=' + encodeURIComponent(artist) + '&';
+        if (album)  url += 'album='  + encodeURIComponent(album)  + '&';
+
+        // Send the search request to the backend
+        fetch(url)
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var resultsDiv = document.getElementById('search-results');
+
+            // Show message if no matching songs are found
+            if (!data.success) {
+                resultsDiv.innerHTML = '<p class="no-result">' + data.message + '</p>';
+            } else {
+                resultsDiv.innerHTML = '';
+                data.songs.forEach(function(song) {
+                    resultsDiv.appendChild(createSongCard(song, false));
+                });
+            }
+        });
+    }
+
+    // Creates a song card for search results or subscriptions
+    function createSongCard(song, isSubscribed) {
+        var card = document.createElement('div');
+        card.className = 'song-card';
+
+        var btn = '';
+        // Show remove button for saved songs
+        if (isSubscribed) {
+            btn = '<button class="remove-btn" onclick="removeSubscription(\'' + song.song_id + '\', this)">Remove</button>';
+        } else {
+            btn = '<button class="subscribe-btn" onclick="subscribeSong(this)" ' +
+                  'data-song=\'' + JSON.stringify(song).replace(/'/g, "&#39;") + '\'>Subscribe</button>';
+        }
+        // Add the song image, details and button into the card
+        card.innerHTML =
+            '<img src="' + song.image_url + '" alt="' + song.artist + '" onerror="this.src=\'https://via.placeholder.com/60\'" />' +
+            '<div class="song-info">' +
+                '<strong>' + song.title + '</strong>' +
+                '<p>Artist: ' + song.artist + '</p>' +
+                '<p>Album: ' + song.album + ' | Year: ' + song.year + '</p>' +
+            '</div>' + btn;
+
+        return card;
+    }
+    // Saves the selected song to the user's subscriptions
+    function subscribeSong(button) {
+        var song = JSON.parse(button.getAttribute('data-song'));
+        fetch(BACKEND + '/subscribe', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                email:     userEmail,
+                song_id:   song.song_id,
+                artist:    song.artist,
+                title:     song.title,
+                year:      song.year,
+                album:     song.album,
+                image_url: song.image_url
+            })
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+
+            // Update the button and refresh subscriptions after saving
+            if (data.success) {
+                button.innerText = 'Subscribed ✓';
+                button.disabled = true;
+                button.style.backgroundColor = '#999';
+                loadSubscriptions();
+            }
+        });
+    }
+
+    // Removes a saved song from the user's subscriptions
+    function removeSubscription(songId, button) {
+        fetch(BACKEND + '/subscription', {
+            method: 'DELETE',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                email:   userEmail,
+                song_id: songId
+            })
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                button.closest('.song-card').remove();
+                document.getElementById('search-results').innerHTML = '';
+                document.getElementById('search-error').innerText = '';
+                var subsDiv = document.getElementById('subscriptions');
+                if (subsDiv.children.length === 0) {
+                    subsDiv.innerHTML = '<p class="no-result">You have no subscriptions yet. Search for songs below!</p>';
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>
